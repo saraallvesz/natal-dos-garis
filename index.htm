@@ -1,0 +1,131 @@
+<meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Arrecadação de Natal</title>
+  <style>
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:#f8f4ff;
+      color:#1c1c1c;
+    }
+    header{
+      text-align:center;
+      padding:26px 0;
+      background:linear-gradient(135deg,#c46a5a,#c44526);
+      color:white;
+      border-bottom:6px solid #85252555;
+    }
+    h1{margin:0;font-size:1.7rem;}
+
+    .container{
+      max-width:600px;
+      margin:22px auto;
+      padding:16px;
+    }
+
+    .card{
+      background:white;
+      padding:18px;
+      border-radius:14px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.08);
+      margin-bottom:20px;
+    }
+
+    /* lista */
+    .participant{
+      padding:10px 14px;
+      background:#f2eafe;
+      border-radius:10px;
+      margin-bottom:8px;
+      border-left:5px solid #ff0000;
+      font-weight:600;
+    }
+
+    /* formulário */
+    label{font-size:.9rem;color:#444}
+    input[type="text"]{
+      width:100%;
+      padding:10px;
+      border-radius:8px;
+      border:1px solid #ccc;
+      margin-top:4px;
+      margin-bottom:10px;
+    }
+    button{
+      width:100%;
+      background:#eb0b0b;
+      color:white;
+      border:none;
+      padding:12px;
+      border-radius:10px;
+      font-size:1rem;
+      cursor:pointer;
+      margin-top:4px;
+    }
+
+    .qr{
+      display:flex;
+      justify-content:center;
+      margin-top:12px;
+    }
+    .qr img{
+      width:200px;
+      height:auto;
+      border-radius:12px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Campanha de Natal para os Garis</h1>
+  <p style="margin-top:6px;font-size:.95rem">Arrecadação simples e transparente</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2 style="margin-top:0">POR UM NATAL SOLIDARIO PARA TODOS</h2>
+    <div id="list"></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Adicionar nome</h3>
+    <label>Nome do participante e valor doado!</label>
+    <input id="name" type="text" placeholder="Ex: Ana" />
+    <button onclick="addName()">Adicionar</button>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">PIX da Campanha</h2>
+    <p>Escaneie o QR Code para doar:</p>
+    <div class="qr">
+      <img src="imagens/PIX-SOLIDARIO.jpg" alt="QR Code PIX" />
+    </div>
+    <p style="text-align:center;margin-top:10px;font-size:.9rem;color:#555"> <strong> (88) 98168-2548</strong></p>
+  </div>
+
+</div>
+
+<script>
+  const list = document.getElementById('list')
+  const input = document.getElementById('name')
+
+  let names = []
+
+  function render(){
+    list.innerHTML = names.map(n => `<div class='participant'>${n}</div>`).join('')
+  }
+
+  function addName(){
+    const v = input.value.trim()
+    if(!v) return alert('Digite um nome.');
+    names.push(v)
+    input.value = ''
+    render()
+  }
+</script>
+
+</body>
+</html>
